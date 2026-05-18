@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMX Lights – Professional Stage Lighting Solutions</title>
+
+<!--
+=======================================================
+  HOW TO EDIT THIS WEBSITE — READ THIS FIRST
+=======================================================
+  This file is your complete website in one file.
+  Open it in Notepad (Windows) or TextEdit (Mac).
+
+  THINGS YOU CAN SAFELY CHANGE:
+  1. Text between >  < symbols — e.g. >DMX Lights<
+  2. Phone numbers, email, address
+  3. The numbers in stats (500+, 15+, etc.)
+  4. Product descriptions
+  5. Service descriptions
+
+  THINGS TO NOT TOUCH:
+  - Anything inside { } or < > that has = signs
+  - Lines starting with /* or //
+
+  FIND & REPLACE TIP:
+  Press Ctrl+H (Windows) or Cmd+H (Mac)
+  to find any text and replace it instantly.
+
+  CONTACT DETAILS — SEARCH FOR "EDIT:" to find
+  every place you need to update your info.
+=======================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =============================================
+   COLOR SETTINGS — CHANGE COLORS HERE
+   ============================================= */
+:root {
+  --gold:       #C8960C;   /* Main accent color — change this to change the whole look */
+  --gold-light: #E8B020;
+  --black:      #080808;   /* Page background */
+  --dark1:      #0F0F0F;   /* Section background 1 */
+  --dark2:      #141414;   /* Section background 2 */
+  --dark3:      #1C1C1C;   /* Card background */
+  --dark4:      #242424;   /* Card hover */
+  --border:     rgba(200,150,12,0.18);
+  --text-main:  #F0EDE6;   /* Main text color */
+  --text-muted: #7A7870;   /* Muted/secondary text */
+  --text-dim:   #4A4844;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--black);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.7;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(200,150,12,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: transform 0.12s, width 0.2s, height 0.2s;
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 60px;
+  transition: background 0.4s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 60px;
+}
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--black) !important;
+  padding: 10px 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding: 160px 60px 100px;
+}
+
+/* Animated grid background */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,150,12,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,150,12,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 80px 80px; }
+}
+
+/* Spotlight beams */
+.beam {
+  position: absolute; top: -10%; width: 1px;
+  height: 70%; transform-origin: top center;
+  animation: beamSway ease-in-out infinite;
+}
+.beam::after {
+  content: '';
+  position: absolute; top: 0;
+  width: 120px; height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom,
+    rgba(200,150,12,0.5) 0%,
+    rgba(200,150,12,0.12) 40%,
+    transparent 100%);
+  clip-path: polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%);
+}
+.beam:nth-child(1) { left: 15%; animation-duration: 8s; animation-delay: 0s; }
+.beam:nth-child(2) { left: 35%; animation-duration: 11s; animation-delay: -3s; }
+.beam:nth-child(3) { left: 55%; animation-duration: 9s; animation-delay: -6s; }
+.beam:nth-child(4) { left: 75%; animation-duration: 12s; animation-delay: -1s; }
+.beam:nth-child(5) { left: 90%; animation-duration: 7s; animation-delay: -4s; }
+@keyframes beamSway {
+  0%, 100% { transform: rotate(-12deg); opacity: 0.7; }
+  50% { transform: rotate(12deg); opacity: 1; }
+}
+
+/* Glow orb */
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,150,12,0.08) 0%, transparent 70%);
+  top: 50%; left: 40%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: 0.88;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 32px;
+}
+.hero-h1 .line2 {
+  -webkit-text-stroke: 1px var(--gold);
+  color: transparent;
+}
+.hero-h1 .accent { color: var(--gold); }
+
+.hero-desc {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 48px;
+  line-height: 1.8;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 16px 36px;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  padding: 15px 36px;
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Stats ticker */
+.hero-stats {
+  display: flex; gap: 60px;
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 52px; font-weight: 800;
+  color: var(--gold); line-height: 1;
+}
+.stat-lbl {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-dim); margin-top: 6px;
+}
+
+/* =============================================
+   SECTION UTILITIES
+   ============================================= */
+.section { padding: 120px 60px; }
+.section-alt { background: var(--dark1); }
+.section-dark2 { background: var(--dark2); }
+
+.s-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+.s-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+
+.s-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-main); line-height: 0.95;
+  margin-bottom: 20px;
+}
+.s-sub {
+  font-size: 16px; font-weight: 300;
+  color: var(--text-muted); max-width: 520px;
+  line-height: 1.8; margin-bottom: 64px;
+}
+
+/* Fade-in animation */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.show { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* =============================================
+   ABOUT / PROCESS SECTION
+   ============================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+.about-text p {
+  font-size: 16px; font-weight: 300;
+  color: var(--text-muted); line-height: 1.9;
+  margin-bottom: 20px;
+}
+.about-text strong { color: var(--text-main); font-weight: 500; }
+
+.gold-bar { width: 64px; height: 3px; background: var(--gold); margin: 28px 0 36px; }
+
+.process-list { display: flex; flex-direction: column; gap: 0; }
+.process-item {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 28px 32px;
+  border-left: 2px solid var(--border);
+  position: relative;
+  transition: border-color 0.3s;
+}
+.process-item:hover { border-color: var(--gold); background: rgba(200,150,12,0.03); }
+.process-item::before {
+  content: '';
+  position: absolute; left: -5px; top: 36px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--dark3);
+  border: 2px solid var(--text-dim);
+  transition: border-color 0.3s, background 0.3s;
+}
+.process-item:hover::before { border-color: var(--gold); background: var(--gold); }
+
+.p-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px; font-weight: 800;
+  color: rgba(200,150,12,0.2);
+  line-height: 1; min-width: 44px;
+}
+.p-title { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+.p-desc { font-size: 13px; font-weight: 300; color: var(--text-muted); line-height: 1.7; }
+
+/* =============================================
+   PRODUCTS / LIGHTING CATEGORIES
+   ============================================= */
+.products-header { text-align: center; margin-bottom: 72px; }
+.products-header .s-sub { margin: 0 auto; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2px;
+}
+.product-card {
+  background: var(--dark2);
+  padding: 48px 40px;
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+.product-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.product-card:hover { background: var(--dark3); }
+.product-card:hover::after { transform: scaleX(1); }
+
+/* Big faded number in background */
+.card-num {
+  position: absolute; top: 20px; right: 24px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 80px; font-weight: 800;
+  color: rgba(200,150,12,0.06);
+  line-height: 1; user-select: none;
+}
+.card-icon {
+  width: 52px; height: 52px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 28px;
+  transition: border-color 0.3s;
+}
+.product-card:hover .card-icon { border-color: var(--gold); }
+
+.card-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text-main); margin-bottom: 14px;
+}
+.card-desc {
+  font-size: 14px; font-weight: 300;
+  color: var(--text-muted); line-height: 1.8;
+  margin-bottom: 24px;
+}
+.card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,150,12,0.3);
+  padding: 4px 12px;
+}
+
+/* =============================================
+   SERVICES SECTION
+   ============================================= */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.svc-item {
+  background: var(--dark3);
+  padding: 44px 36px;
+  position: relative;
+  transition: background 0.3s;
+  border-top: 2px solid transparent;
+}
+.svc-item:hover { background: var(--dark4); border-top-color: var(--gold); }
+
+.svc-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; color: var(--gold);
+  margin-bottom: 20px;
+}
+.svc-icon { font-size: 28px; margin-bottom: 20px; }
+.svc-title { font-size: 17px; font-weight: 600; color: var(--text-main); margin-bottom: 12px; }
+.svc-desc { font-size: 13px; font-weight: 300; color: var(--text-muted); line-height: 1.8; }
+
+/* =============================================
+   SITC HIGHLIGHT BAR
+   ============================================= */
+.sitc-bar {
+  background: var(--dark1);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 64px 60px;
+}
+.sitc-inner {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 48px;
+  flex-wrap: wrap;
+}
+.sitc-text h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--text-main); margin-bottom: 8px;
+}
+.sitc-text p { font-size: 15px; font-weight: 300; color: var(--text-muted); max-width: 480px; }
+.sitc-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+.pill {
+  padding: 12px 28px;
+  border: 1px solid var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* =============================================
+   CONTACT SECTION
+   ============================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.form-field { margin-bottom: 20px; }
+.form-label {
+  display: block;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 8px;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: var(--dark3);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding: 14px 18px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px; font-weight: 300;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+  appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  background: var(--dark4);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+.form-textarea { resize: vertical; min-height: 130px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.contact-info { padding-top: 8px; }
+.c-info-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 40px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--text-main); margin-bottom: 8px;
+}
+.c-info-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 48px; }
+
+.info-item { display: flex; gap: 20px; margin-bottom: 32px; align-items: flex-start; }
+.info-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold); margin-top: 7px; flex-shrink: 0;
+}
+.info-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 4px;
+}
+.info-val { font-size: 15px; color: var(--text-main); font-weight: 300; }
+
+/* WhatsApp button */
+.whatsapp-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #25D366;
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px 28px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+  margin-top: 24px; width: 100%; justify-content: center;
+}
+.whatsapp-btn:hover { background: #1db954; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 48px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px; font-weight: 800;
+  letter-spacing: 4px; text-transform: uppercase;
+}
+.footer-logo span { color: var(--gold); }
+.footer-copy { font-size: 12px; color: var(--text-dim); }
+.footer-tagline {
+  font-size: 12px; font-weight: 300;
+  color: var(--text-dim); letter-spacing: 1px;
+}
+
+/* =============================================
+   SCROLLBAR STYLING
+   ============================================= */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* =============================================
+   MOBILE RESPONSIVE
+   ============================================= */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 120px 24px 80px; }
+  .hero-stats { gap: 32px; flex-wrap: wrap; }
+  .section { padding: 80px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .products-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .sitc-bar { padding: 48px 24px; }
+  .sitc-inner { flex-direction: column; }
+  footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- =============================================
+   NAVIGATION
+   EDIT: Change menu items or logo text below
+   ============================================= -->
+<nav id="navbar">
+  <div class="nav-logo">DMX<span> Lights</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- =============================================
+   HERO SECTION
+   EDIT: Change headline, description, and stats
+   ============================================= -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="beam"></div>
+  <div class="beam"></div>
+  <div class="beam"></div>
+  <div class="beam"></div>
+  <div class="beam"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content reveal">
+    <!-- EDIT: Tagline below the line -->
+    <div class="hero-eyebrow">SITC · Supply · Install · Test · Commission</div>
+
+    <!-- EDIT: Main headline (keep it short and powerful) -->
+    <h1 class="hero-h1">
+      ILLUMINATE<br>
+      <span class="line2">EVERY</span><br>
+      <span class="accent">STAGE</span>
+    </h1>
+
+    <!-- EDIT: Description paragraph -->
+    <p class="hero-desc">
+      Assembler and manufacturer of professional stage lighting and stage furnishings.
+      We deliver complete auditorium solutions — from BOQ and 3D design right through to final commissioning.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">Request a Quote →</a>
+      <a href="#products" class="btn-ghost">View Products</a>
+    </div>
+
+    <!-- EDIT: Change the numbers in the stats below -->
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">500+</div><!-- EDIT: Number of projects -->
+        <div class="stat-lbl">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-val">15+</div><!-- EDIT: Years in business -->
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-val">100%</div>
+        <div class="stat-lbl">SITC Turnkey</div>
+      </div>
+      <div>
+        <div class="stat-val">7</div>
+        <div class="stat-lbl">Light Categories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+   ABOUT SECTION
+   EDIT: Change the paragraphs about your company
+   ============================================= -->
+<section class="section section-alt" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="s-label">Who We Are</div>
+      <h2 class="s-title">Custom Lighting.<br>Built to Perform.</h2>
+      <div class="gold-bar"></div>
+
+      <!-- EDIT: Company description paragraphs -->
+      <p>
+        <strong>DMX Lights</strong> is a professional assembler and manufacturer of stage lighting
+        and stage furnishings based in India. We work exclusively on a <strong>SITC (Supply, Install,
+        Test & Commission)</strong> basis — meaning we own your project from day one to final handover.
+      </p>
+      <p>
+        Our specialisation is <strong>auditoriums and performance spaces</strong> — schools, colleges,
+        theatres, conference centres, and government halls. Every project is custom-designed for the
+        specific acoustic, aesthetic, and technical needs of the venue.
+      </p>
+      <p>
+        We design detailed <strong>BOQ (Bill of Quantities)</strong>, produce precise <strong>2D technical
+        drawings</strong> and <strong>3D visualisations</strong>, then execute the full installation and
+        commissioning in-house.
+      </p>
+    </div>
+
+    <!-- EDIT: Process steps — change titles and descriptions -->
+    <div class="process-list reveal reveal-delay-1">
+      <div class="process-item">
+        <div class="p-num">01</div>
+        <div>
+          <div class="p-title">BOQ Design & Estimation</div>
+          <div class="p-desc">Comprehensive Bill of Quantities with accurate material and labour costing for your specific venue size and requirements.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="p-num">02</div>
+        <div>
+          <div class="p-title">2D Technical Drawings</div>
+          <div class="p-desc">Detailed layout plans covering fixture positions, rigging points, cable routes, control desk placement, and power distribution.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="p-num">03</div>
+        <div>
+          <div class="p-title">3D Visualisation</div>
+          <div class="p-desc">Photorealistic 3D renders showing the complete finished look before a single cable is laid. Client approval before execution.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="p-num">04</div>
+        <div>
+          <div class="p-title">Installation & Execution</div>
+          <div class="p-desc">Expert on-site installation by our trained technicians following all safety norms, manufacturer specs, and timeline commitments.</div>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="p-num">05</div>
+        <div>
+          <div class="p-title">Testing & Commissioning</div>
+          <div class="p-desc">Full system test including DMX programming, beam alignment, colour balance, and documented handover to the client.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+   SITC BANNER
+   EDIT: Change headline and description
+   ============================================= -->
+<div class="sitc-bar">
+  <div class="sitc-inner">
+    <div class="sitc-text reveal">
+      <!-- EDIT: Banner headline -->
+      <h2>One Partner. Zero Gaps.</h2>
+      <!-- EDIT: Banner description -->
+      <p>We handle everything under one roof — design, procurement, installation, testing, and commissioning. No subcontractors, no miscommunication.</p>
+    </div>
+    <div class="sitc-pills reveal reveal-delay-2">
+      <div class="pill">Supply</div>
+      <div class="pill">Install</div>
+      <div class="pill">Test</div>
+      <div class="pill">Commission</div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+   PRODUCTS / LIGHTING CATEGORIES
+   EDIT: Change each card's name, description, and tags
+   ============================================= -->
+<section class="section section-dark2" id="products">
+  <div class="products-header reveal">
+    <div class="s-label" style="justify-content:center;">Our Product Range</div>
+    <h2 class="s-title">7 Lighting Categories</h2>
+    <p class="s-sub">All fixtures assembled and manufactured in-house. Custom wattage, beam angle, and housing on request.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- PRODUCT CARD 1 — EDIT everything inside -->
+    <div class="product-card reveal">
+      <div class="card-num">01</div>
+      <div class="card-icon">🎯</div>
+      <div class="card-name">Profile Lights</div>
+      <p class="card-desc">
+        High-precision ellipsoidal spotlights designed for sharp, controllable beams. Ideal for theatrical drama, key lighting, and architectural feature highlighting in auditoria. Supports gobo projection for pattern effects.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Gobo Ready</span>
+        <span class="tag">Zoom Lens</span>
+        <span class="tag">Iris Control</span>
+        <span class="tag">Sharp Edge</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CARD 2 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="card-num">02</div>
+      <div class="card-icon">🌟</div>
+      <div class="card-name">Fresnel Lights</div>
+      <p class="card-desc">
+        Classic Fresnel lanterns delivering soft-edged, smooth wash light. The backbone of any professional auditorium rig — versatile, even, and flattering for performers. Available in multiple wattages.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Soft Wash</span>
+        <span class="tag">Barn Doors</span>
+        <span class="tag">Flood/Spot</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CARD 3 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="card-num">03</div>
+      <div class="card-icon">💡</div>
+      <div class="card-name">PAR Can Lights</div>
+      <p class="card-desc">
+        Robust, high-output Parabolic Aluminised Reflector luminaires. A stage and concert staple for raw power, saturated colour wash, and total reliability. Ideal for large auditorium stages and live events.
+      </p>
+      <div class="card-tags">
+        <span class="tag">High Output</span>
+        <span class="tag">Concert Grade</span>
+        <span class="tag">Colour Wash</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CARD 4 -->
+    <div class="product-card reveal">
+      <div class="card-num">04</div>
+      <div class="card-icon">🎨</div>
+      <div class="card-name">RGBW Lights</div>
+      <p class="card-desc">
+        Full-spectrum LED fixtures with Red, Green, Blue, and White mixing for 16 million+ colour combinations. DMX-512 programmable for dynamic effects, colour chases, and atmospheric stage design. Energy efficient.
+      </p>
+      <div class="card-tags">
+        <span class="tag">DMX 512</span>
+        <span class="tag">Full Colour</span>
+        <span class="tag">LED</span>
+        <span class="tag">Low Power</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CARD 5 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="card-num">05</div>
+      <div class="card-icon">🔆</div>
+      <div class="card-name">Blinder Lights</div>
+      <p class="card-desc">
+        High-intensity audience-facing blinder fixtures used for dramatic effect — sudden bursts of bright light to energise the crowd, create theatrical moments, or transition between scenes. Essential for concerts and events.
+      </p>
+      <div class="card-tags">
+        <span class="tag">High Intensity</span>
+        <span class="tag">Audience Effect</span>
+        <span class="tag">Strobe Mode</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CARD 6 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="card-num">06</div>
+      <div class="card-icon">🌈</div>
+      <div class="card-name">CYC Lights</div>
+      <p class="card-desc">
+        Cyclorama lights designed to create smooth, seamless colour washes across backdrop and cyclorama screens. Essential for creating sky effects, colour moods, and depth on the stage. Available in ground row and overhead versions.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Backdrop Wash</span>
+        <span class="tag">Ground Row</span>
+        <span class="tag">Seamless Blend</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CARD 7 -->
+    <div class="product-card reveal" style="grid-column: span 1;">
+      <div class="card-num">07</div>
+      <div class="card-icon">🔄</div>
+      <div class="card-name">Moving Head Lights</div>
+      <p class="card-desc">
+        Intelligent automated moving head fixtures with pan/tilt, colour wheel, gobo rotation, zoom, and strobe — all DMX-controlled. The showpiece of any modern auditorium or concert rig, delivering dynamic, programmable effects.
+      </p>
+      <div class="card-tags">
+        <span class="tag">Pan &amp; Tilt</span>
+        <span class="tag">Gobo Wheel</span>
+        <span class="tag">Colour Wheel</span>
+        <span class="tag">DMX Auto</span>
+        <span class="tag">Prism Effects</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================
+   SERVICES SECTION
+   EDIT: Change each service title and description
+   ============================================= -->
+<section class="section section-alt" id="services">
+  <div class="reveal" style="text-align:center; margin-bottom: 0;">
+    <div class="s-label" style="justify-content:center;">What We Do</div>
+    <h2 class="s-title">Complete Project Services</h2>
+    <p class="s-sub" style="margin: 0 auto 64px;">End-to-end turnkey delivery — from the first meeting to the final handover certificate.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- EDIT: Each service block -->
+    <div class="svc-item reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">📐</div>
+      <div class="svc-title">BOQ Design & Estimation</div>
+      <p class="svc-desc">Detailed Bill of Quantities with full material lists, labour costs, and project timeline tailored to your venue specifications.</p>
+    </div>
+
+    <div class="svc-item reveal reveal-delay-1">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">🗺️</div>
+      <div class="svc-title">2D Layout Drawing</div>
+      <p class="svc-desc">Precise technical floor plans and elevation drawings — rigging, cable routing, power distribution, control desk positions.</p>
+    </div>
+
+    <div class="svc-item reveal reveal-delay-2">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">🏛️</div>
+      <div class="svc-title">3D Visualisation</div>
+      <p class="svc-desc">Photorealistic 3D renders of your finished auditorium so you approve the final look before we begin installation.</p>
+    </div>
+
+    <div class="svc-item reveal">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">🏭</div>
+      <div class="svc-title">Manufacturing & Supply</div>
+      <p class="svc-desc">In-house assembly and manufacturing of all fixtures and stage furnishings — quality controlled, custom configured, and delivered on time.</p>
+    </div>
+
+    <div class="svc-item reveal reveal-delay-1">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">🔧</div>
+      <div class="svc-title">Professional Installation</div>
+      <p class="svc-desc">Expert on-site installation by trained technicians following all safety standards, electrical norms, and manufacturer specifications.</p>
+    </div>
+
+    <div class="svc-item reveal reveal-delay-2">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">⚡</div>
+      <div class="svc-title">Testing & Commissioning</div>
+      <p class="svc-desc">Full system commissioning including DMX programming, beam alignment, colour calibration, and documented handover to your team.</p>
+    </div>
+
+    <div class="svc-item reveal">
+      <div class="svc-num">07</div>
+      <div class="svc-icon">🪑</div>
+      <div class="svc-title">Stage Furnishings</div>
+      <p class="svc-desc">Custom-designed stage furniture, proscenium elements, wings, and auditorium fittings to complete the total venue look.</p>
+    </div>
+
+    <div class="svc-item reveal reveal-delay-1">
+      <div class="svc-num">08</div>
+      <div class="svc-icon">🎛️</div>
+      <div class="svc-title">DMX Control Systems</div>
+      <p class="svc-desc">Complete DMX lighting control desk setup, programming, and operator training so your team can run shows independently.</p>
+    </div>
+
+    <div class="svc-item reveal reveal-delay-2">
+      <div class="svc-num">09</div>
+      <div class="svc-icon">🛠️</div>
+      <div class="svc-title">AMC & Support</div>
+      <p class="svc-desc">Annual Maintenance Contracts and after-sales support to keep your lighting system in peak condition year after year.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================
+   CONTACT SECTION
+   EDIT: Replace all "EDIT:" items with real info
+   ============================================= -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+
+    <div class="reveal">
+      <div class="s-label">Get In Touch</div>
+      <h2 class="s-title">Start Your<br>Project Today</h2>
+      <p style="color:var(--text-muted); font-size:15px; margin-bottom:40px; font-weight:300;">
+        Tell us about your auditorium or venue. We'll prepare a custom BOQ and design proposal — completely free.
+      </p>
+
+      <!-- Contact form -->
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Your Name *</label>
+          <input type="text" class="form-input" placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number *</label>
+          <!-- EDIT: Update placeholder with your format -->
+          <input type="tel" class="form-input" placeholder="+91 00000 00000">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="your@email.com">
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Project Type</label>
+        <select class="form-select">
+          <option>Auditorium Lighting</option>
+          <option>School / College Hall</option>
+          <option>Theatre / Performance Space</option>
+          <option>Conference Centre</option>
+          <option>Government / Municipal Hall</option>
+          <option>Religious Venue</option>
+          <option>Stage Furnishings Only</option>
+          <option>Full SITC Package</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Project Details</label>
+        <textarea class="form-textarea" placeholder="Tell us about your venue — approximate size, seating capacity, budget range, and any specific requirements..."></textarea>
+      </div>
+
+      <button class="btn-gold" style="width:100%; justify-content:center; font-size:16px;">
+        Send Enquiry →
+      </button>
+
+      <!-- EDIT: Replace 91XXXXXXXXXX with your WhatsApp number (no spaces, include country code) -->
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20DMX%20Lights%2C%20I%20would%20like%20a%20quote%20for%20my%20auditorium%20project."
+         target="_blank" class="whatsapp-btn">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+
+    <!-- RIGHT SIDE: Contact details -->
+    <div class="contact-info reveal reveal-delay-2">
+      <div class="c-info-title">DMX Lights</div>
+      <div class="c-info-sub">Professional Stage Lighting — Assembler & Manufacturer</div>
+
+      <!-- EDIT: Replace each info-val with your real details -->
+      <div class="info-item">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Phone / WhatsApp</div>
+          <div class="info-val">+91 XXXXX XXXXX</div><!-- EDIT: Your phone number -->
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-val">info@dmxlights.in</div><!-- EDIT: Your email address -->
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Office / Factory Address</div>
+          <div class="info-val">
+            Your Full Address Line 1,<br><!-- EDIT: Your address -->
+            City, State – PIN Code
+          </div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Working Hours</div>
+          <div class="info-val">Monday – Saturday: 9:00 AM – 7:00 PM</div><!-- EDIT: Your hours -->
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Service Area</div>
+          <div class="info-val">Pan India — All States Covered</div><!-- EDIT: Your coverage -->
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-dot"></div>
+        <div>
+          <div class="info-label">Specialisation</div>
+          <div class="info-val">Auditoriums · School & College Halls · Theatres · Conference Centres</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 40px; padding: 24px; border: 1px solid var(--border);">
+        <div style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Free Consultation</div>
+        <p style="font-size:14px; color:var(--text-muted); font-weight:300; line-height:1.8;">
+          We offer a <strong style="color:var(--text-main);">free site visit and consultation</strong> for all auditorium projects.
+          Our team will assess your venue and prepare a detailed BOQ at no cost.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================
+   FOOTER
+   EDIT: Update company name and tagline
+   ============================================= -->
+<footer>
+  <div class="footer-logo">DMX<span> Lights</span></div>
+  <div class="footer-copy">© 2025 DMX Lights. All rights reserved.</div><!-- EDIT: Update year -->
+  <div class="footer-tagline">Professional Stage Lighting · SITC Turnkey Solutions · Pan India</div>
+</footer>
+
+<!-- =============================================
+   JAVASCRIPT — DO NOT EDIT BELOW THIS LINE
+   ============================================= -->
+<script>
+/* Custom cursor */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+});
+function animRing() {
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.addEventListener('mousedown', () => { cursor.style.transform += ' scale(1.8)'; });
+document.addEventListener('mouseup', () => {});
+
+/* Navbar scroll effect */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* Scroll reveal */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* Smooth scroll for nav links */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
